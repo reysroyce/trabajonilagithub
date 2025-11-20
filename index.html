@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Recetario | Todo en uno</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="uno.png">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        section {
+            padding-top: 90px; /* para que no se tape con el header */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ---------------- HEADER ---------------- -->
+    <header>
+        <h1>🍽️ Mi Recetario</h1>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#recetas">Recetas</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- ---------------- INICIO ---------------- -->
+    <section class="hero" id="inicio">
+        <h2>Descubre recetas deliciosas y crea tu lista de compras fácilmente</h2>
+        <button onclick="location.href='#recetas'">Ver Recetas</button>
+    </section>
+
+    <section class="contenedor" id="lista">
+        <h2>🛒 Mi Lista de Compras</h2>
+        <ul id="lista-compras"></ul>
+        <button class="btn-limpiar" onclick="limpiarLista()">Limpiar lista</button>
+    </section>
+
+    <!-- ---------------- RECETAS ---------------- -->
+    <section class="contenedor" id="recetas">
+        <h2>Recetas Destacadas</h2>
+
+        <div class="grid-recetas">
+            <div class="tarjeta">
+                <img src="fredo.jpg" alt="Pasta">
+                <h3>Pasta Alfredo</h3>
+                <p>Cremosa, con ajo y queso parmesano. Ideal para la cena.</p>
+                <button onclick="agregarALista('Pasta Alfredo')">Agregar a lista</button>
+            </div>
+
+            <div class="tarjeta">
+                <img src="cesar.jpg" alt="Ensalada">
+                <h3>Ensalada César</h3>
+                <p>Clásica y saludable con pollo, crutones y aderezo césar.</p>
+                <button onclick="agregarALista('Ensalada César')">Agregar a lista</button>
+            </div>
+
+            <div class="tarjeta">
+                <img src="pan.jpeg" alt="Panqueques">
+                <h3>Panqueques</h3>
+                <p>Perfectos para el desayuno, con miel o fruta.</p>
+                <button onclick="agregarALista('Panqueques')">Agregar a lista</button>
+            </div>
+
+            <div class="tarjeta">
+                <img src="pizza.jpeg" alt="Pizza">
+                <h3>Pizza Casera</h3>
+                <p>Con salsa de tomate, queso y tus ingredientes favoritos.</p>
+                <button onclick="agregarALista('Pizza Casera')">Agregar a lista</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------------- CONTACTO ---------------- -->
+    <section class="contenedor contacto" id="contacto">
+        <h2>📩 Contáctanos</h2>
+        <form onsubmit="enviarMensaje(event)">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" required>
+
+            <label for="correo">Correo electrónico:</label>
+            <input type="email" id="correo" required>
+
+            <label for="mensaje">Mensaje:</label>
+            <textarea id="mensaje" rows="4" required></textarea>
+
+            <button type="submit">Enviar</button>
+        </form>
+    </section>
+
+    <!-- ---------------- FOOTER ---------------- -->
+    <footer>
+        <p>© 2025 Mi Recetario | Diseñado con amor para todos los amantes de la cocina</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
